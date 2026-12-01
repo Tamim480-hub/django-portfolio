@@ -155,41 +155,39 @@
             <a href="{% url 'project_detail' project.pk %}"
                style="display:block; width:100%; height:220px; overflow:hidden; background:#f3f4f6;">
 
-                {% if "carefusion" in project.title|lower %}
+                {% with title=project.title|lower %}
 
-                    <img src="{% static 'images/carefusion.jpg' %}"
-                         alt="{{ project.title }}"
-                         loading="lazy"
-                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
+                    {% if "carefusion" in title %}
+                        <img src="{% static 'images/carefusion.jpg' %}"
+                             alt="{{ project.title }}"
+                             loading="lazy"
+                             style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
 
-                {% elif "fire" in project.title|lower %}
+                    {% elif "fire" in title %}
+                        <img src="{% static 'images/fire-x.png' %}"
+                             alt="{{ project.title }}"
+                             loading="lazy"
+                             style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
 
-                    <img src="{% static 'images/fire-x.png' %}"
-                         alt="{{ project.title }}"
-                         loading="lazy"
-                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
+                    {% elif "dustbin" in title %}
+                        <img src="{% static 'images/smart-dustbin.jpg' %}"
+                             alt="{{ project.title }}"
+                             loading="lazy"
+                             style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
 
-                {% elif "dustbin" in project.title|lower %}
+                    {% elif "handwriting" in title or "restoration" in title or "deblurring" in title %}
+                        <img src="{% static 'images/handwriting-restoration.jpeg' %}"
+                             alt="{{ project.title }}"
+                             loading="lazy"
+                             style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
 
-                    <img src="{% static 'images/smart-dustbin.jpg' %}"
-                         alt="{{ project.title }}"
-                         loading="lazy"
-                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
+                    {% else %}
+                        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--accent-light); color:var(--accent);">
+                            No Image Available
+                        </div>
+                    {% endif %}
 
-                {% elif "handwriting" in project.title|lower or "restoration" in project.title|lower or "deblurring" in project.title|lower %}
-
-                    <img src="{% static 'images/handwriting-restoration.jpeg' %}"
-                         alt="{{ project.title }}"
-                         loading="lazy"
-                         style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;">
-
-                {% else %}
-
-                    <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--accent-light); color:var(--accent);">
-                        No Image Available
-                    </div>
-
-                {% endif %}
+                {% endwith %}
 
             </a>
 

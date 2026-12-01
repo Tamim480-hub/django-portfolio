@@ -1,0 +1,32 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<h1 style="font-size:1.75rem; margin-bottom:1.5rem;">📬 Messages</h1>
+
+{% if messages_list %}
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+            {% for m in messages_list %}
+            <tr>
+                <td style="font-weight:600;">{{ m.name }}</td>
+                <td>{{ m.email }}</td>
+                <td>{{ m.message }}</td>
+                <td style="color:#94a3b8; font-size:0.85rem;">{{ m.created_at|date:"M d, Y" }}</td>
+                <td>
+                    <form method="post" action="{% url 'message_delete' m.pk %}" style="display:inline;" onsubmit="return confirm('Delete?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p style="color:#94a3b8;">কোনো message নেই।</p>
+{% endif %}
+{% endblock %}

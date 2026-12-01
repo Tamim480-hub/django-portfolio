@@ -1,0 +1,18 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block title %}{{ action }} Project{% endblock %}
+
+{% block content %}
+<h1 style="font-size:1.75rem; margin-bottom:1.5rem;">{{ action }} Project</h1>
+<div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Title</label> {{ form.title }}
+        <label>Description</label> {{ form.description }}
+        <label>Image</label> {{ form.image }}
+        <label>GitHub Link</label> {{ form.github_link }}
+        <label>Live Link</label> {{ form.live_link }}
+        <button type="submit" class="btn-primary" style="width:100%;">💾 Save</button>
+        <a href="{% url 'project_list' %}" class="btn-secondary" style="width:100%; display:block; text-align:center; margin-top:0.5rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

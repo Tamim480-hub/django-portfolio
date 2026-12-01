@@ -1,0 +1,53 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} — Details{% endblock %}
+
+{% block content %}
+<section class="reveal" style="max-width: 800px; margin: 0 auto; padding-top: 2rem;">
+    
+    <!-- Back Button -->
+    <a href="{% url 'home' %}" class="btn-outline" style="margin-bottom: 2rem; display: inline-flex;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Back to Home
+    </a>
+
+    <!-- Project Main Info -->
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 class="main-title" style="font-size: 3rem; margin-bottom: 1rem;">{{ project.title }}</h1>
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+            {% if project.github_link %}
+                <a href="{{ project.github_link }}" target="_blank" class="btn-primary">
+                    View Source Code
+                </a>
+            {% endif %}
+            {% if project.live_link %}
+                <a href="{{ project.live_link }}" target="_blank" class="btn-outline" style="border-color: var(--accent); color: var(--accent);">
+                    Live Preview ↗
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Big Project Image -->
+    {% if project.image %}
+        <div style="width: 100%; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15); margin-bottom: 3rem;">
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" style="width: 100%; height: auto; display: block;">
+        </div>
+    {% endif %}
+
+    <!-- Project Description Box -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 3rem; box-shadow: var(--shadow-sm);">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">About this Project</h3>
+        <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dim);">
+            {{ project.description|linebreaks }}
+        </p>
+        
+        <!-- Add more fields if you have them, like Date, Tools used, etc. -->
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-dim);">
+            <strong>Published on:</strong> {{ project.created_at|date:"F j, Y" }}
+        </div>
+    </div>
+
+</section>
+{% endblock %}

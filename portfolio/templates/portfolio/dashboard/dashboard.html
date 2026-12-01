@@ -1,0 +1,37 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 style="font-size:1.75rem; margin-bottom:0.5rem;">📊 Dashboard</h1>
+<p style="color:#94a3b8; margin-bottom:2rem;">Welcome, {{ request.user.username }} 👋</p>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-bottom:2.5rem;">
+    <div class="stat-card">
+        <div class="stat-label">Projects</div>
+        <div class="stat-value">{{ projects_count }}</div>
+        <a href="{% url 'project_list' %}" class="stat-link">Manage →</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Skills</div>
+        <div class="stat-value">{{ skills_count }}</div>
+        <a href="{% url 'skill_list' %}" class="stat-link">Manage →</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Messages</div>
+        <div class="stat-value">{{ messages_count }}</div>
+        <a href="{% url 'message_list' %}" class="stat-link">View →</a>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Profile</div>
+        <div class="stat-value" style="font-size:1.2rem;">{% if has_profile %}✅{% else %}⚠️{% endif %}</div>
+        <a href="{% url 'profile_edit' %}" class="stat-link">{% if has_profile %}Edit →{% else %}Create →{% endif %}</a>
+    </div>
+</div>
+
+<h2 style="font-size:1.25rem; margin-bottom:1rem;">⚡ Quick Actions</h2>
+<div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;">
+    <a href="{% url 'project_add' %}" class="btn-primary">+ Add Project</a>
+    <a href="{% url 'profile_edit' %}" class="btn-secondary">Edit Profile</a>
+    <a href="{% url 'home' %}" target="_blank" class="btn-secondary">View Site ↗</a>
+</div>
+{% endblock %}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} — Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e27;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .topbar {
+            background: #131a3a;
+            border-bottom: 1px solid rgba(99,102,241,0.2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .topbar-right { display: flex; gap: 1rem; align-items: center; }
+        .user-chip {
+            padding: 0.4rem 0.9rem;
+            background: rgba(99,102,241,0.15);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #a5b4fc;
+        }
+        .btn-logout {
+            color: #f87171;
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid rgba(248,113,113,0.3);
+            border-radius: 8px;
+        }
+        .btn-logout:hover { background: rgba(248,113,113,0.1); }
+        .layout { display: flex; min-height: calc(100vh - 65px); }
+        .sidebar {
+            width: 230px;
+            background: #0f1530;
+            border-right: 1px solid rgba(99,102,241,0.15);
+            padding: 2rem 1rem;
+            flex-shrink: 0;
+        }
+        .sidebar a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+        .sidebar a:hover {
+            background: rgba(99,102,241,0.15);
+            color: #e2e8f0;
+        }
+        .sidebar a.active {
+            background: rgba(99,102,241,0.2);
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+        .sidebar .divider {
+            height: 1px;
+            background: rgba(99,102,241,0.15);
+            margin: 1rem 0;
+        }
+        .main { flex: 1; padding: 2rem; }
+        .stat-card {
+            background: #131a3a;
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .stat-link { color: #06b6d4; text-decoration: none; font-size: 0.85rem; }
+        .btn-primary, .btn-secondary, .btn-danger {
+            display: inline-block;
+            padding: 0.7rem 1.4rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+        .btn-secondary {
+            background: rgba(99,102,241,0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+        .btn-danger {
+            background: rgba(248,113,113,0.15);
+            color: #f87171;
+            border: 1px solid rgba(248,113,113,0.3);
+        }
+        .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.8rem; }
+        .table-wrap {
+            background: #131a3a;
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: #0f1530;
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        td {
+            padding: 1rem;
+            border-top: 1px solid rgba(99,102,241,0.1);
+            font-size: 0.9rem;
+        }
+        .form-card {
+            background: #131a3a;
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+        }
+        .form-card input, .form-card textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: #0a0e27;
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 10px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            font-family: inherit;
+            margin-bottom: 1.25rem;
+        }
+        .form-card input:focus, .form-card textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .message-item {
+            background: rgba(16,185,129,0.15);
+            border: 1px solid rgba(16,185,129,0.4);
+            color: #6ee7b7;
+            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; padding: 1rem; }
+            .main { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">◈ Admin Dashboard</div>
+    <div class="topbar-right">
+        <span class="user-chip">👤 {{ request.user.username }}</span>
+        <a href="{% url 'dashboard_logout' %}" class="btn-logout">Logout</a>
+    </div>
+</div>
+
+<div class="layout">
+    <aside class="sidebar">
+        <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+        <a href="{% url 'profile_edit' %}">👤 Profile</a>
+        <div class="divider"></div>
+        <a href="{% url 'project_list' %}">🚀 Projects</a>
+        <a href="{% url 'skill_list' %}">🛠️ Skills</a>
+        <a href="{% url 'message_list' %}">📬 Messages</a>
+        <div class="divider"></div>
+        <a href="{% url 'home' %}" target="_blank">🌐 View Site ↗</a>
+    </aside>
+
+    <main class="main">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message-item">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+</body>
+</html>

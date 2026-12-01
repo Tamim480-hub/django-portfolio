@@ -1,0 +1,34 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h1 style="font-size:1.75rem;">🚀 Projects</h1>
+    <a href="{% url 'project_add' %}" class="btn-primary">+ Add</a>
+</div>
+
+{% if projects %}
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Title</th><th>Description</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for p in projects %}
+            <tr>
+                <td style="font-weight:600;">{{ p.title }}</td>
+                <td>{{ p.description|truncatechars:50 }}</td>
+                <td>
+                    <a href="{% url 'project_edit' p.pk %}" class="btn-secondary btn-sm">Edit</a>
+                    <form method="post" action="{% url 'project_delete' p.pk %}" style="display:inline;" onsubmit="return confirm('Delete?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p style="color:#94a3b8;">কোনো project নেই। "+ Add" এ ক্লিক করো।</p>
+{% endif %}
+{% endblock %}

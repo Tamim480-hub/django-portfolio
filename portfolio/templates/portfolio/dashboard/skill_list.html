@@ -1,0 +1,45 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<h1 style="font-size:1.75rem; margin-bottom:1.5rem;">🛠️ Skills</h1>
+
+<div class="form-card" style="margin-bottom:2rem; max-width:100%;">
+    <form method="post" action="{% url 'skill_add' %}" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+        {% csrf_token %}
+        <div style="flex:2; min-width:200px;">
+            <label>Skill Name</label>
+            <input type="text" name="name" placeholder="Python" required style="margin-bottom:0;">
+        </div>
+        <div style="flex:1; min-width:120px;">
+            <label>Level (%)</label>
+            <input type="number" name="level" value="50" min="0" max="100" required style="margin-bottom:0;">
+        </div>
+        <button type="submit" class="btn-primary">+ Add</button>
+    </form>
+</div>
+
+{% if skills %}
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>Skill</th><th>Level</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for s in skills %}
+            <tr>
+                <td style="font-weight:600;">{{ s.name }}</td>
+                <td>{{ s.level }}%</td>
+                <td>
+                    <form method="post" action="{% url 'skill_delete' s.pk %}" style="display:inline;" onsubmit="return confirm('Delete?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p style="color:#94a3b8;">কোনো skill নেই। উপরের form দিয়ে add করো।</p>
+{% endif %}
+{% endblock %}

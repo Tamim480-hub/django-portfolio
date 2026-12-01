@@ -1,0 +1,22 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h1 style="font-size:1.75rem; margin-bottom:1.5rem;">👤 Profile</h1>
+
+<div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label>Name</label> {{ form.name }}
+        <label>Title</label> {{ form.title }}
+        <label>Bio</label> {{ form.bio }}
+        <label>Image</label> {{ form.image }}
+        <label>GitHub URL</label> {{ form.github }}
+        <label>LinkedIn URL</label> {{ form.linkedin }}
+        <label>Facebook URL</label> {{ form.facebook }}
+        <label>Twitter URL</label> {{ form.twitter }}
+        <label>Email</label> {{ form.email }}
+        <button type="submit" class="btn-primary" style="width:100%;">💾 Save</button>
+    </form>
+</div>
+{% endblock %}

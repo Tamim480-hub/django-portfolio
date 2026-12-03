@@ -9,13 +9,16 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Security Settings
+# ==========================================
+# SECURITY SETTINGS
+# ==========================================
+
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
     "django-insecure-local-development-only-key"
 )
 
-DEBUG = os.environ.get("DEBUG", "False") == "True"
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = [
     ".onrender.com",
@@ -28,7 +31,10 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 
-# Application Definition
+# ==========================================
+# APPLICATION DEFINITION
+# ==========================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -41,7 +47,10 @@ INSTALLED_APPS = [
 ]
 
 
-# Middleware
+# ==========================================
+# MIDDLEWARE
+# ==========================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -57,7 +66,10 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'myproject.urls'
 
 
-# Templates
+# ==========================================
+# TEMPLATES
+# ==========================================
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -77,7 +89,10 @@ TEMPLATES = [
 WSGI_APPLICATION = 'myproject.wsgi.application'
 
 
-# Database
+# ==========================================
+# DATABASE
+# ==========================================
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -86,7 +101,10 @@ DATABASES = {
 }
 
 
-# Password Validation
+# ==========================================
+# PASSWORD VALIDATION
+# ==========================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -103,7 +121,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
+# ==========================================
+# INTERNATIONALIZATION
+# ==========================================
+
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'Asia/Dhaka'
@@ -113,7 +134,10 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static Files
+# ==========================================
+# STATIC FILES
+# ==========================================
+
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
@@ -127,23 +151,41 @@ STORAGES = {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
     },
 }
 
 
-# Media Files
+# ==========================================
+# MEDIA FILES
+# ==========================================
+
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
-# Email Configuration
+# ==========================================
+# EMAIL CONFIGURATION
+# ==========================================
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
-# Default Primary Key
+# ==========================================
+# DEFAULT PRIMARY KEY
+# ==========================================
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# ==========================================
+# LOGGING
+# ==========================================
 
 LOGGING = {
     "version": 1,

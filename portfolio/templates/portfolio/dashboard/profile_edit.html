@@ -1,22 +1,379 @@
+
 {% extends 'portfolio/dashboard/base_dashboard.html' %}
-{% block title %}Profile{% endblock %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block extra_css %}
+<style>
+.profile-page {
+    max-width: 850px;
+}
+
+.profile-page h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #F8FAFC;
+}
+
+.profile-card {
+    background: #111827;
+    border: 1px solid #263449;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.profile-image-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    background: #0B1220;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    margin-bottom: 28px;
+}
+
+.profile-preview {
+    width: 125px;
+    height: 125px;
+    min-width: 125px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #6366F1;
+    background: #1E293B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-placeholder {
+    color: #94A3B8;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+}
+
+.profile-image-info h3 {
+    color: #F8FAFC;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.profile-image-info p {
+    color: #94A3B8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.profile-form label {
+    display: block;
+    color: #CBD5E1;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.profile-form input,
+.profile-form textarea,
+.profile-form select {
+    width: 100%;
+    box-sizing: border-box;
+    background: #0B1220;
+    color: #F8FAFC;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus,
+.profile-form select:focus {
+    border-color: #6366F1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+.profile-form input[type="file"] {
+    padding: 10px;
+}
+
+.profile-form input[type="file"]::file-selector-button {
+    background: #312E81;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 12px;
+}
+
+.profile-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.profile-field {
+    margin-bottom: 3px;
+}
+
+.profile-errors {
+    color: #FCA5A5;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.profile-actions {
+    margin-top: 12px;
+}
+
+.profile-save {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4F46E5, #6366F1);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.profile-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79,70,229,.25);
+}
+
+@media(max-width: 600px) {
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-image-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-preview {
+        width: 110px;
+        height: 110px;
+        min-width: 110px;
+    }
+}
+</style>
+{% endblock %}
+
 
 {% block content %}
-<h1 style="font-size:1.75rem; margin-bottom:1.5rem;">👤 Profile</h1>
 
-<div class="form-card">
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        <label>Name</label> {{ form.name }}
-        <label>Title</label> {{ form.title }}
-        <label>Bio</label> {{ form.bio }}
-        <label>Image</label> {{ form.image }}
-        <label>GitHub URL</label> {{ form.github }}
-        <label>LinkedIn URL</label> {{ form.linkedin }}
-        <label>Facebook URL</label> {{ form.facebook }}
-        <label>Twitter URL</label> {{ form.twitter }}
-        <label>Email</label> {{ form.email }}
-        <button type="submit" class="btn-primary" style="width:100%;">💾 Save</button>
-    </form>
+<div class="profile-page">
+
+    <h1>👤 Edit Profile</h1>
+
+    <div class="profile-card">
+
+        <form method="post"
+              enctype="multipart/form-data"
+              class="profile-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="profile-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- PROFILE IMAGE PREVIEW -->
+
+            <div class="profile-image-section">
+
+                <div class="profile-preview">
+
+                    {% if form.instance.image %}
+                        <img src="{{ form.instance.image.url }}"
+                             alt="Profile Picture"
+                             id="profilePreview">
+                    {% else %}
+                        <div class="profile-placeholder" id="profilePlaceholder">
+                            No Profile Image
+                        </div>
+                        <img id="profilePreview"
+                             src=""
+                             alt="Profile Preview"
+                             style="display:none;">
+                    {% endif %}
+
+                </div>
+
+                <div class="profile-image-info">
+                    <h3>Profile Picture</h3>
+                    <p>
+                        Upload a new profile image.
+                        Recommended: square image (500 × 500 pixels).
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- NAME -->
+
+            <div class="profile-field">
+                <label for="{{ form.name.id_for_label }}">Full Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="profile-errors">{{ form.name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- TITLE -->
+
+            <div class="profile-field">
+                <label for="{{ form.title.id_for_label }}">Professional Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="profile-errors">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- BIO -->
+
+            <div class="profile-field">
+                <label for="{{ form.bio.id_for_label }}">Bio</label>
+                {{ form.bio }}
+                {% if form.bio.errors %}
+                    <div class="profile-errors">{{ form.bio.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="profile-field">
+                <label for="{{ form.image.id_for_label }}">Upload Profile Image</label>
+                {{ form.image }}
+                {% if form.image.errors %}
+                    <div class="profile-errors">{{ form.image.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- GITHUB -->
+
+            <div class="profile-field">
+                <label for="{{ form.github.id_for_label }}">GitHub URL</label>
+                {{ form.github }}
+                {% if form.github.errors %}
+                    <div class="profile-errors">{{ form.github.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- LINKEDIN -->
+
+            <div class="profile-field">
+                <label for="{{ form.linkedin.id_for_label }}">LinkedIn URL</label>
+                {{ form.linkedin }}
+                {% if form.linkedin.errors %}
+                    <div class="profile-errors">{{ form.linkedin.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- FACEBOOK -->
+
+            <div class="profile-field">
+                <label for="{{ form.facebook.id_for_label }}">Facebook URL</label>
+                {{ form.facebook }}
+                {% if form.facebook.errors %}
+                    <div class="profile-errors">{{ form.facebook.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- TWITTER -->
+
+            <div class="profile-field">
+                <label for="{{ form.twitter.id_for_label }}">Twitter URL</label>
+                {{ form.twitter }}
+                {% if form.twitter.errors %}
+                    <div class="profile-errors">{{ form.twitter.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="profile-field">
+                <label for="{{ form.email.id_for_label }}">Email Address</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="profile-errors">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- SAVE -->
+
+            <div class="profile-actions">
+                <button type="submit" class="profile-save">
+                    💾 Save Profile
+                </button>
+            </div>
+
+        </form>
+
+    </div>
 </div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageInput = document.getElementById("id_image");
+    const preview = document.getElementById("profilePreview");
+    const placeholder = document.getElementById("profilePlaceholder");
+
+    if (imageInput && preview) {
+
+        imageInput.addEventListener("change", function (event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image file.");
+                imageInput.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = "block";
+
+                if (placeholder) {
+                    placeholder.style.display = "none";
+                }
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+});
+</script>
 {% endblock %}

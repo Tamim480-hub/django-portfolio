@@ -1,45 +1,489 @@
+
 {% extends 'portfolio/dashboard/base_dashboard.html' %}
+
 {% block title %}Skills{% endblock %}
 
+{% block extra_css %}
+<style>
+    .skills-page {
+        width: 100%;
+    }
+
+    .skills-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .skills-header h1 {
+        color: #f1f5f9;
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .skills-header p {
+        color: #a7b2ca;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .skill-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 19px 22px;
+        background: #131c3b;
+        border: 1px solid rgba(148, 163, 255, .14);
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+    .summary-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(99, 102, 241, .17);
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .summary-label {
+        color: #a7b2ca;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        margin-bottom: 5px;
+    }
+
+    .summary-value {
+        color: white;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .add-skill-card {
+        max-width: 100%;
+        padding: 26px;
+        margin-bottom: 28px;
+        background: #131c3b;
+        border: 1px solid rgba(148, 163, 255, .14);
+        border-radius: 16px;
+    }
+
+    .add-skill-title {
+        color: #f1f5f9;
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .add-skill-subtitle {
+        color: #a7b2ca;
+        font-size: 12px;
+        margin-bottom: 23px;
+    }
+
+    .skill-form {
+        display: flex;
+        align-items: flex-end;
+        gap: 17px;
+        flex-wrap: wrap;
+    }
+
+    .skill-form-group {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .skill-form-group label {
+        display: block;
+        color: #e2e8f0;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .skill-form-group input {
+        width: 100%;
+        padding: 13px 14px;
+        background: #0a1028;
+        border: 1px solid rgba(148, 163, 255, .2);
+        border-radius: 10px;
+        color: white;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        transition: .2s ease;
+    }
+
+    .skill-form-group input:focus {
+        border-color: #7775ff;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, .15);
+    }
+
+    .skill-form-group input::placeholder {
+        color: #64748b;
+    }
+
+    .skill-form button {
+        min-height: 43px;
+        white-space: nowrap;
+    }
+
+    .skills-section-title {
+        color: #f1f5f9;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+
+    .skills-table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: collapse;
+    }
+
+    .skills-table th {
+        background: #101833;
+        color: #a8b3cc;
+        padding: 16px 18px;
+        text-align: left;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+    }
+
+    .skills-table td {
+        padding: 17px 18px;
+        border-top: 1px solid rgba(148, 163, 255, .12);
+        color: #d5dced;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .skills-table tbody tr:hover {
+        background: rgba(99, 102, 241, .06);
+    }
+
+    .skill-name {
+        color: #f1f5f9;
+        font-weight: 700;
+    }
+
+    .skill-level {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 160px;
+    }
+
+    .progress-track {
+        width: 115px;
+        height: 8px;
+        overflow: hidden;
+        background: #26304e;
+        border-radius: 20px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+    }
+
+    .level-value {
+        color: #c4bfff;
+        font-size: 12px;
+        font-weight: 800;
+        min-width: 35px;
+    }
+
+    .level-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .level-beginner {
+        background: rgba(34, 211, 238, .1);
+        color: #67e8f9;
+    }
+
+    .level-intermediate {
+        background: rgba(251, 191, 36, .1);
+        color: #fcd34d;
+    }
+
+    .level-advanced {
+        background: rgba(16, 185, 129, .12);
+        color: #6ee7b7;
+    }
+
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        background: #131c3b;
+        border: 1px dashed rgba(148, 163, 255, .25);
+        border-radius: 16px;
+    }
+
+    .empty-state .empty-icon {
+        font-size: 43px;
+        margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+        color: #f1f5f9;
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .empty-state p {
+        color: #a7b2ca;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .table-footer {
+        padding: 14px 18px;
+        color: #94a3b8;
+        font-size: 11px;
+        border-top: 1px solid rgba(148, 163, 255, .12);
+    }
+
+    @media (max-width: 600px) {
+        .skills-header h1 {
+            font-size: 23px;
+        }
+
+        .add-skill-card {
+            padding: 20px;
+        }
+
+        .skill-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .skill-form-group {
+            width: 100%;
+        }
+
+        .skill-form button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
 {% block content %}
-<h1 style="font-size:1.75rem; margin-bottom:1.5rem;">🛠️ Skills</h1>
+<div class="skills-page">
 
-<div class="form-card" style="margin-bottom:2rem; max-width:100%;">
-    <form method="post" action="{% url 'skill_add' %}" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
-        {% csrf_token %}
-        <div style="flex:2; min-width:200px;">
-            <label>Skill Name</label>
-            <input type="text" name="name" placeholder="Python" required style="margin-bottom:0;">
-        </div>
-        <div style="flex:1; min-width:120px;">
-            <label>Level (%)</label>
-            <input type="number" name="level" value="50" min="0" max="100" required style="margin-bottom:0;">
-        </div>
-        <button type="submit" class="btn-primary">+ Add</button>
-    </form>
-</div>
+    <!-- Header -->
+    <div class="skills-header">
 
-{% if skills %}
-<div class="table-wrap">
-    <table>
-        <thead><tr><th>Skill</th><th>Level</th><th>Action</th></tr></thead>
-        <tbody>
-            {% for s in skills %}
-            <tr>
-                <td style="font-weight:600;">{{ s.name }}</td>
-                <td>{{ s.level }}%</td>
-                <td>
-                    <form method="post" action="{% url 'skill_delete' s.pk %}" style="display:inline;" onsubmit="return confirm('Delete?')">
-                        {% csrf_token %}
-                        <button type="submit" class="btn-danger btn-sm">Delete</button>
-                    </form>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+        <div>
+            <h1>🛠️ Skills Management</h1>
+            <p>Manage your technical skills and proficiency levels.</p>
+        </div>
+
+    </div>
+
+
+    <!-- Summary -->
+    <div class="skill-summary">
+
+        <div class="summary-icon">
+            🛠️
+        </div>
+
+        <div>
+            <div class="summary-label">Total Skills</div>
+            <div class="summary-value">{{ skills|length }}</div>
+        </div>
+
+    </div>
+
+
+    <!-- Add Skill Form -->
+    <div class="add-skill-card">
+
+        <h3 class="add-skill-title">
+            + Add New Skill
+        </h3>
+
+        <p class="add-skill-subtitle">
+            Add a skill and set your proficiency level from 0 to 100.
+        </p>
+
+        <form method="post"
+              action="{% url 'skill_add' %}"
+              class="skill-form">
+
+            {% csrf_token %}
+
+            <div class="skill-form-group">
+                <label for="skill-name">Skill Name</label>
+
+                <input
+                    type="text"
+                    id="skill-name"
+                    name="name"
+                    placeholder="e.g. Python, Django, Cybersecurity"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="skill-form-group">
+                <label for="skill-level">Proficiency Level (%)</label>
+
+                <input
+                    type="number"
+                    id="skill-level"
+                    name="level"
+                    value="50"
+                    min="0"
+                    max="100"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn-primary">
+                + Add Skill
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Skills List -->
+    <h3 class="skills-section-title">
+        Your Skills
+    </h3>
+
+    {% if skills %}
+
+        <div class="table-wrap">
+
+            <table class="skills-table">
+
+                <thead>
+                    <tr>
+                        <th>Skill Name</th>
+                        <th>Proficiency</th>
+                        <th>Level</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for s in skills %}
+
+                    <tr>
+
+                        <td>
+                            <span class="skill-name">
+                                {{ s.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="skill-level">
+
+                                <div class="progress-track">
+                                    <div
+                                        class="progress-fill"
+                                        style="width: {{ s.level|default:0 }}%;"
+                                    ></div>
+                                </div>
+
+                                <span class="level-value">
+                                    {{ s.level }}%
+                                </span>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            {% if s.level >= 75 %}
+                                <span class="level-badge level-advanced">
+                                    Advanced
+                                </span>
+                            {% elif s.level >= 40 %}
+                                <span class="level-badge level-intermediate">
+                                    Intermediate
+                                </span>
+                            {% else %}
+                                <span class="level-badge level-beginner">
+                                    Beginner
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form
+                                method="post"
+                                action="{% url 'skill_delete' s.pk %}"
+                                onsubmit="return confirm('Are you sure you want to delete {{ s.name|escapejs }}?');"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="btn-danger btn-sm"
+                                >
+                                    🗑️ Delete
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="table-footer">
+                Showing {{ skills|length }} skill{{ skills|length|pluralize }}
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="empty-state">
+
+            <div class="empty-icon">🛠️</div>
+
+            <h3>No Skills Added Yet</h3>
+
+            <p>
+                You haven't added any skills to your portfolio.
+                Use the form above to add your first skill.
+            </p>
+
+        </div>
+
+    {% endif %}
+
 </div>
-{% else %}
-<p style="color:#94a3b8;">কোনো skill নেই। উপরের form দিয়ে add করো।</p>
-{% endif %}
 {% endblock %}
